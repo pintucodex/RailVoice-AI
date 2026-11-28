@@ -1,0 +1,212 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f1f5f9;
+    color: #172554;
+    min-height: 100vh;
+}
+
+header {
+    background: #0b1f42;
+    color: white;
+    text-align: center;
+    padding: 28px 15px;
+}
+
+header h1 {
+    font-size: 32px;
+    margin-bottom: 8px;
+}
+
+header p {
+    color: #cbd5e1;
+}
+
+main {
+    max-width: 650px;
+    margin: 60px auto;
+    padding: 35px 25px;
+    background: white;
+    border-radius: 18px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+    text-align: center;
+}
+
+main h2 {
+    font-size: 27px;
+    margin-bottom: 10px;
+}
+
+main > p {
+    color: #64748b;
+    margin-bottom: 25px;
+}
+
+.search-box {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+input {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 9px;
+    font-size: 16px;
+    outline: none;
+}
+
+input:focus {
+    border-color: #2563eb;
+}
+
+button {
+    padding: 14px;
+    border: none;
+    border-radius: 9px;
+    background: #2563eb;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+button:hover {
+    background: #1d4ed8;
+    transform: translateY(-2px);
+}
+
+#micBtn {
+    background: #0f766e;
+}
+
+#micBtn:hover {
+    background: #115e59;
+}
+
+#message {
+    margin-top: 25px;
+    color: #475569;
+}
+
+#results {
+    margin-top: 20px;
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    color: #64748b;
+}
+
+@media (max-width: 700px) {
+    main {
+        margin: 25px 15px;
+        padding: 25px 18px;
+    }
+
+    header h1 {
+        font-size: 27px;
+    }
+}
+#voiceAssistant {
+    text-align: center;
+    background: #101d35;
+    color: white;
+    padding: 25px;
+    margin: 25px auto;
+    max-width: 550px;
+    border-radius: 18px;
+}
+
+#voiceStatus {
+    color: #35d49a;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+#voiceWave {
+    height: 65px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 7px;
+}
+
+#voiceWave span {
+    width: 6px;
+    height: 12px;
+    background: #29a9ff;
+    border-radius: 10px;
+}
+
+#voiceAssistant.speaking #voiceWave span {
+    animation: wave 0.7s ease-in-out infinite alternate;
+}
+
+#voiceWave span:nth-child(2n) {
+    animation-delay: 0.2s;
+}
+
+#voiceWave span:nth-child(3n) {
+    animation-delay: 0.4s;
+}
+
+@keyframes wave {
+    from { height: 10px; }
+    to { height: 55px; }
+}
+
+#voiceSubtitle {
+    font-size: 17px;
+    line-height: 1.6;
+    margin-top: 15px;
+}
+
+/* RailVoice AI - Voice animation */
+
+#voiceWave.speaking span {
+    animation: railVoiceWave 0.6s ease-in-out infinite alternate;
+}
+
+#voiceWave span:nth-child(2) { animation-delay: 0.1s; }
+#voiceWave span:nth-child(3) { animation-delay: 0.2s; }
+#voiceWave span:nth-child(4) { animation-delay: 0.3s; }
+#voiceWave span:nth-child(5) { animation-delay: 0.15s; }
+#voiceWave span:nth-child(6) { animation-delay: 0.25s; }
+#voiceWave span:nth-child(7) { animation-delay: 0.35s; }
+
+@keyframes railVoiceWave {
+    from {
+        height: 10px;
+    }
+
+    to {
+        height: 50px;
+    }
+}
+
+#journeyConfirmation {
+    background: #f3f7fc;
+    color: #172b43;
+}
+
+#journeyConfirmation button {
+    margin: 8px 5px 0 0;
+    padding: 10px 16px;
+    cursor: pointer;
+}
+
+#languageBtn {
+    margin: 12px;
+    padding: 10px 15px;
+    cursor: pointer;
+}

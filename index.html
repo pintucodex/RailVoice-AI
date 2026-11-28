@@ -1,0 +1,283 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RailVoice AI - Railway Assistant</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>🚆 RailVoice AI</h1>
+        <p>Your Smart Voice-Based Railway Assistant</p>
+    </header>
+
+    <main>
+        <h2>Where do you want to go?</h2>
+        <p>Search trains using your voice</p>
+
+        <div class="search-box">
+           
+<input
+    type="text"
+    id="from"
+    list="stations"
+    placeholder="From Station"
+>
+
+<input
+    type="text"
+    id="to"
+    list="stations"
+    placeholder="To Station"
+>
+
+<datalist id="stations">
+    <option value="Patna Junction">
+    <option value="New Delhi">
+    <option value="Howrah Junction">
+    <option value="Mumbai Central">
+    <option value="Bengaluru City">
+    <option value="Lucknow">
+    <option value="Varanasi">
+    <option value="Gaya Junction">
+    <option value="Bhagalpur">
+    <option value="Prayagraj">
+    <option value="Kanpur Central">
+    <option value="Jaipur">
+    <option value="Ranchi">
+    <option value="Dehradun">
+    <option value="Chennai Central">
+
+<!-- Bihar -->
+<option value="Patna Sahib">
+<option value="Danapur">
+<option value="Ara Junction">
+<option value="Buxar">
+<option value="Bakhtiyarpur">
+<option value="Mokama">
+<option value="Kiul Junction">
+<option value="Jamui">
+<option value="Jamalpur">
+<option value="Sultanganj">
+<option value="Naugachia">
+<option value="Katihar Junction">
+<option value="Purnia Junction">
+<option value="Saharsa">
+<option value="Samastipur">
+<option value="Hajipur Junction">
+<option value="Bettiah">
+<option value="Motihari">
+<option value="Sitamarhi">
+
+<!-- Uttar Pradesh -->
+<option value="Ayodhya">
+<option value="Gorakhpur">
+<option value="Bareilly">
+<option value="Moradabad">
+<option value="Aligarh">
+<option value="Mathura Junction">
+<option value="Jhansi Junction">
+<option value="Meerut City">
+<option value="Ghaziabad">
+<option value="Sultanpur">
+<option value="Jaunpur">
+<option value="Ballia">
+<option value="Azamgarh">
+<option value="Mirzapur">
+
+<!-- Delhi and Haryana -->
+<option value="Hazrat Nizamuddin">
+<option value="Anand Vihar Terminal">
+<option value="Delhi Cantt">
+<option value="Gurgaon">
+<option value="Ambala Cantt">
+<option value="Panipat">
+<option value="Rohtak">
+<option value="Hisar">
+
+<!-- Rajasthan -->
+<option value="Jodhpur">
+<option value="Udaipur City">
+<option value="Ajmer Junction">
+<option value="Kota Junction">
+<option value="Bikaner">
+<option value="Alwar">
+
+<!-- Maharashtra -->
+<option value="Pune Junction">
+<option value="Nagpur">
+<option value="Nashik Road">
+<option value="Thane">
+<option value="Kalyan Junction">
+<option value="Lonavala">
+<option value="Solapur">
+
+<!-- West Bengal -->
+<option value="Kharagpur">
+<option value="Asansol">
+<option value="Durgapur">
+<option value="Bardhaman">
+<option value="New Jalpaiguri">
+<option value="Siliguri Junction">
+<option value="Malda Town">
+
+<!-- Madhya Pradesh -->
+<option value="Jabalpur">
+<option value="Gwalior">
+<option value="Ujjain">
+<option value="Satna">
+<option value="Ratlam">
+<option value="Rewa">
+
+<!-- Other States -->
+<option value="Raipur">
+<option value="Bilaspur">
+<option value="Bhubaneswar">
+<option value="Cuttack">
+<option value="Visakhapatnam">
+<option value="Vijayawada">
+<option value="Tirupati">
+<option value="Kochi">
+<option value="Thiruvananthapuram">
+<option value="Coimbatore">
+<option value="Madurai">
+<option value="Mysuru">
+<option value="Mangaluru">
+<option value="Guntur">
+<option value="Amritsar Junction">
+<option value="Ludhiana">
+<option value="Jalandhar City">
+<option value="Pathankot">
+<option value="Jammu Tawi">
+<option value="Srinagar">
+<option value="Haridwar">
+<option value="Rishikesh">
+<option value="Shimla">
+<option value="Guwahati">
+<option value="Dibrugarh">
+<option value="Silchar">
+<option value="Agartala">
+
+</datalist>
+
+            <input type="date" id="date">
+
+            <button id="micBtn">🎤 Speak</button>
+            <button id="searchBtn">Search Trains</button>
+        </div>
+
+        <p id="message">Welcome! Start your journey with RailVoice AI.</p>
+        <div id="results"></div>
+   <div id="voiceAssistant">
+    <div id="voiceStatus">AI Ready</div>
+    <button id="startVoiceBtn">🔊 Start Voice Assistant</button>
+<button id="micBtn">
+    🎤 Speak
+</button>
+
+<button id="searchBtn">
+    Search Trains
+</button>
+
+    <div id="voiceWave">
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+    </div>
+
+    <p id="voiceSubtitle">
+        AI ki baat yahan dikhegi...
+    </p>
+</div>
+    </main>
+
+    <footer>
+        <p>© 2026 RailVoice AI | Made for Indian Passengers</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
+// =====================================
+// RAILVOICE AI - STATION CODE SYSTEM
+// =====================================
+
+const stationCodes = {
+    "patna": "PNBE",
+    "patna junction": "PNBE",
+    "new delhi": "NDLS",
+    "howrah junction": "HWH",
+    "howrah": "HWH",
+    "mumbai central": "MMCT",
+    "mumbai csmt": "CSMT",
+    "bengaluru city": "SBC",
+    "lucknow": "LKO",
+    "varanasi": "BSB",
+    "gaya junction": "GAYA",
+    "bhagalpur": "BGP",
+    "prayagraj": "PRYJ",
+    "kanpur central": "CNB",
+    "jaipur": "JP",
+    "ranchi": "RNC",
+    "dehradun": "DDN",
+    "chennai central": "MAS",
+    "kolkata": "KOAA",
+    "sealdah": "SDAH",
+    "gorakhpur": "GKP",
+    "jabalpur": "JBP",
+    "nagpur": "NGP",
+    "pune junction": "PUNE",
+    "raipur": "R",
+    "amritsar": "ASR",
+    "muzaffarpur": "MFP",
+    "darbhanga": "DBG",
+    "katihar junction": "KIR",
+    "jamalpur": "JMP",
+    "hajipur junction": "HJP",
+    "danapur": "DNR",
+    "gwalior": "GWL",
+    "bhopal": "BPL",
+    "indore": "INDB",
+    "guwahati": "GHY",
+    "jodhpur": "JU",
+    "udaipur city": "UDZ",
+    "coimbatore": "CBE",
+    "visakhapatnam": "VSKP",
+    "vijayawada": "BZA",
+    "bhubaneswar": "BBS",
+    "thiruvananthapuram": "TVC"
+};
+
+// Find station code
+function getStationCode(stationName) {
+    const name = stationName.trim().toLowerCase();
+    return stationCodes[name] || "Code not available";
+}
+
+// Display station codes
+function showStationCodes() {
+
+    const from = fromInput.value.trim();
+    const to = toInput.value.trim();
+
+    const fromCode = getStationCode(from);
+    const toCode = getStationCode(to);
+
+    const codeInfo = document.createElement("div");
+
+    codeInfo.innerHTML = `
+        <h3>Station Codes</h3>
+        <p>From: ${from} (${fromCode})</p>
+        <p>To: ${to} (${toCode})</p>
+    `;
+
+    results.appendChild(codeInfo);
+}
